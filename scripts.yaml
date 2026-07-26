@@ -1,0 +1,37 @@
+# Ambient Lighting Script
+# This script adjusts light brightness and color temperature based on the time of day.
+
+adjust_ambient_lighting:
+  alias: "Adjust Ambient Lighting"
+  description: "Sets lights based on the current time of day"
+  sequence:
+    - choose:
+        # --- MORNING/DAY PHASE (e.g., 07:00 to 18:00) ---
+        - conditions:
+            - condition: time
+              after: "07:00:00"
+              before: "18:00:00"
+          sequence:
+            - service: light.turn_on
+              target:
+                entity_id: 
+                  - light.tuya_living_room
+                  - light.hubspace_bedroom
+              data:
+                brightness_pct: 80
+                kelvin: 4500
+        
+        # --- EVENING/NIGHT PHASE (e.g., 18:00 to 07:00) ---
+        - conditions:
+            - condition: time
+              after: "18:00:00"
+              before: "07:00:00"
+          sequence:
+            - service: light.turn_on
+              target:
+                entity_id: 
+                  - light.tuya_living_room
+                  - light.hubspace_bedroom
+              data:
+                brightness_pct: 20
+                kelvin: 2700
